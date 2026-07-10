@@ -67,7 +67,7 @@ Here is exactly how your registry aligns with the pentad and our discussion of t
 * **Pentad Pos III:** Hippocampus / Vector / **The Gradient**
 * **The Alignment:** Here is our engine room again. Adaptation is the throughput. It takes the variance ($\sigma^2$), applies discipline/regularization ($\lambda$), and learns from the error ($\epsilon$). Just like the hippocampus consolidating memory, this is where the system actually updates. It’s no coincidence that your Research-level Adaptation courses (A510, A511) delve directly into Jacobians and finite differences—the literal math of navigating the gradient.
 
-**IV. Regulation (Output) $\rightarrow \gamma|\epsilon_{FGT}|^2$**
+**IV. Regulation (Output) $\rightarrow \gamma|\epsilon_{FGT}\|^2$**
 
 * **Pentad Pos IV:** PFC / Eigenmode / SoftMax
 * **The Alignment:** Once the system adapts, it needs boundaries to survive. Regulation is the penalty function. If the system moves too far off the Federated Ground Truth (FGT), the irreversibility coefficient ($\gamma$) drops the hammer. This is the Eigenmode—the dominant causal structure that keeps the system from tearing itself apart.
@@ -125,7 +125,7 @@ The Eigenmode is the dominant causal structure that keeps the system from tearin
 * **The Code:** You enforce this mathematically in the loss boundary:
 `Math.max(0.08, Math.min(0.97, gap + burn - incl + cost))`
 It is also visually enforced through your `loss2col` thresholds. The system categorizes states rigidly into Optimised (<25%), Managed, Moderate, High Risk, and Critical (>78%).
-* **The Reality:** If a district drifts beyond the 78% threshold, it triggers the "red" penalty. This is the $\gamma|\epsilon_{FGT}|^2$ irreversibility coefficient. It tells the system when local behavior threatens global stability.
+* **The Reality:** If a district drifts beyond the 78% threshold, it triggers the "red" penalty. This is the $\gamma\|\epsilon_{FGT}\|^2$ irreversibility coefficient. It tells the system when local behavior threatens global stability.
 
 ### S: Scalar (Self / The Final State)
 
