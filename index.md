@@ -115,7 +115,9 @@ $$L(\theta) = w_1(\text{gap}) + w_2(\text{burn}) - w_3(\text{incl}) + w_4(\text{
 
 
 Even more beautifully, you mapped the physical movement of the trucks to this gradient. In `T509`, the `routePath` function literally bends the physical trajectory of the trucks (the geodesic) toward the inclusion nodes based on the magnitude of $w_3$:
+
 `const bend = (inclusionWeight - 0.1) * 120`
+
 * **The Reality:** The system is actively seeking equilibrium. As the weights shift, the Bayesian surrogate model recomputes the gradient, altering the physical flow of resources to minimize the loss.
 
 ### E: Eigenmode (Regulation / The Output)
@@ -123,7 +125,9 @@ Even more beautifully, you mapped the physical movement of the trucks to this gr
 The Eigenmode is the dominant causal structure that keeps the system from tearing itself apart. It establishes the boundaries and the penalties.
 
 * **The Code:** You enforce this mathematically in the loss boundary:
+  
 `Math.max(0.08, Math.min(0.97, gap + burn - incl + cost))`
+
 It is also visually enforced through your `loss2col` thresholds. The system categorizes states rigidly into Optimised (<25%), Managed, Moderate, High Risk, and Critical (>78%).
 * **The Reality:** If a district drifts beyond the 78% threshold, it triggers the "red" penalty. This is the $\gamma\|\epsilon_{FGT}\|^2$ irreversibility coefficient. It tells the system when local behavior threatens global stability.
 
